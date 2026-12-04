@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import img from "../../assets/empty.jpg"
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useNavigate, useParams } from 'react-router-dom';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../config';
 import { MdEdit } from "react-icons/md";
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -31,17 +31,6 @@ function AddCourses() {
 
 
 
-    const getCourseById = async () => {
-      try {
-        const result = await axios.get(serverUrl + `/api/course/getcourse/${courseId}` , {withCredentials:true})
-          setSelectedCourse(result.data)
-          console.log(result)
-        
-      } catch (error) {
-        console.log(error)
-      }
-      
-    }
     useEffect(() => {
   if (selectedCourse) {
     setTitle(selectedCourse.title || "")
@@ -57,10 +46,17 @@ function AddCourses() {
   }
 }, [selectedCourse])
 
-    useEffect(()=>{
+    useEffect(() => {
+      const getCourseById = async () => {
+        try {
+          const result = await axios.get(serverUrl + `/api/course/getcourse/${courseId}`, { withCredentials: true })
+          setSelectedCourse(result.data)
+        } catch (error) {
+          console.error("Failed to load course:", error)
+        }
+      }
       getCourseById()
-
-    },[])
+    }, [courseId])
   const handleThumbnail = (e)=>{
     const file = e.target.files[0]
     setBackendImage(file)

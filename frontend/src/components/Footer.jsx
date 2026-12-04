@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/logo.jpg"; // replace with actual path
+import logo from "../assets/thoughtcamp-logo.svg";
 
 const Footer = () => {
   let navigate = useNavigate();
@@ -10,10 +10,10 @@ const Footer = () => {
 
         {/* Logo + Description */}
         <div className="lg:w-[40%] md:w-[50%] w-[100%]">
-          <img src={logo} alt="Logo" className="h-10 mb-3 border-1 rounded-[5px]" />
-          <h2 className="text-xl font-bold text-white mb-3">ThoughtCamp</h2>
+          <img src={logo} alt="ThoughtCamp — Your e-learning platform" className="w-[230px] h-auto mb-3" />
+          <p className="text-sm text-gray-400 mb-3">Your e-learning platform</p>
           <p className="text-sm">
-            AI-powered learning platform to help you grow smarter. Learn anything, anytime, anywhere.
+            Learn new skills with expert-led courses and flexible, on-demand lessons.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="border-t border-gray-700 mt-10 pt-5 text-sm text-center text-gray-500">
-        © {new Date().getFullYear()} LearnAI. All rights reserved.
+        © {new Date().getFullYear()} ThoughtCamp. All rights reserved.
       </div>
     </footer>
   );

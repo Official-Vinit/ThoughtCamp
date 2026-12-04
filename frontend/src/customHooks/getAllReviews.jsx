@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { serverUrl } from '../App'
+import { serverUrl } from '../config'
 import { setAllReview } from '../redux/reviewSlice'
 import axios from 'axios'
 
-const getAllReviews = () => {
+const useAllReviews = () => {
 
    const dispatch = useDispatch()
   
@@ -20,8 +20,8 @@ const getAllReviews = () => {
       }
     }
     getAllReviews()
-  },[])
+  },[dispatch])
   
 }
 
-export default getAllReviews
+export default useAllReviews

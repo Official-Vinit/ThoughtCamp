@@ -1,9 +1,9 @@
 import { useEffect } from "react"
-import { serverUrl } from "../App"
+import { serverUrl } from '../config'
 import axios from "axios"
-import { useDispatch, useSelector } from "react-redux"
+import { useDispatch } from "react-redux"
 import { setUserData, setAuthReady } from "../redux/userSlice"
-const getCurrentUser = ()=>{
+const useCurrentUser = ()=>{
     let dispatch = useDispatch()
    
     useEffect(()=>{
@@ -14,7 +14,9 @@ const getCurrentUser = ()=>{
                 dispatch(setAuthReady(true))
 
             } catch (error) {
-                console.log(error)
+                if (error.response?.status !== 401) {
+                    console.error("Failed to load the current user:", error)
+                }
                 dispatch(setUserData(null))
                 dispatch(setAuthReady(true))
             }
@@ -23,4 +25,4 @@ const getCurrentUser = ()=>{
     },[dispatch])
 }
 
-export default getCurrentUser
+export default useCurrentUser

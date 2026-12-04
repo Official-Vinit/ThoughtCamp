@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import logo from '../assets/logo.jpg'
+import logo from '../assets/thoughtcamp-logo.svg'
 import google from '../assets/google.jpg'
 import axios from 'axios'
-import { serverUrl } from '../App'
+import { serverUrl } from '../config'
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 
 import { MdRemoveRedEye } from "react-icons/md";
@@ -65,7 +65,7 @@ function SignUp() {
     <div className='bg-[#dddbdb] w-[100vw] h-[100vh] flex items-center justify-center flex-col gap-3'>
         <form className='w-[90%] md:w-200 h-150 bg-[white] shadow-xl rounded-2xl flex' onSubmit={(e)=>e.preventDefault()}>
             <div className='md:w-[50%] w-[100%] h-[100%] flex flex-col items-center justify-center gap-3 '>
-                <div><h1 className='font-semibold text-[black] text-2xl'>Let's get Started</h1>
+                <div><h1 className='font-semibold text-[black] text-2xl'>Let&apos;s get Started</h1>
                 <h2 className='text-[#999797] text-[18px]'>Create your account</h2>
                 </div>
                 <div className='flex flex-col gap-1 w-[80%] items-start justify-center px-3'>
@@ -104,8 +104,7 @@ function SignUp() {
                  <div className='text-[#6f6f6f]'>Already have an account? <span className='underline underline-offset-1 text-[black]' onClick={()=>navigate("/login")}>Login</span></div>
 
             </div>
-            <div className='w-[50%] h-[100%] rounded-r-2xl bg-[black] md:flex items-center justify-center flex-col hidden'><img src={logo} className='w-30 shadow-2xl' alt="" />
-            <span className='text-[white] text-2xl'>ThoughtCamp</span>
+            <div className='w-[50%] h-[100%] rounded-r-2xl bg-[black] md:flex items-center justify-center flex-col hidden'><img src={logo} className='w-[280px] max-w-[80%] h-auto' alt="ThoughtCamp — Your e-learning platform" />
             </div>
            
         </form>

@@ -2,7 +2,7 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 import { FaArrowLeftLong } from "react-icons/fa6";
 import img from "../assets/empty.jpg"
 import Card from "../components/Card.jsx"
@@ -21,7 +21,6 @@ function ViewCourse() {
     const [creatorData , setCreatorData] = useState(null)
     const dispatch = useDispatch()
     const [selectedLecture, setSelectedLecture] = useState(null);
-    const {lectureData} = useSelector(state=>state.lecture)
     const {selectedCourseData} = useSelector(state=>state.course)
   const [selectedCreatorCourse,setSelectedCreatorCourse] = useState([])
    const [isEnrolled, setIsEnrolled] = useState(false);
@@ -60,34 +59,16 @@ console.log("Average Rating:", avgRating);
 
   
 
-  const fetchCourseData = async () => {
-    courseData.map((item) => {
-      if (item._id === courseId) {
-      dispatch(setSelectedCourseData(item))
-        console.log(selectedCourseData)
-      
-
-        return null;
-      }
-
-    })
-
-  }
-    const checkEnrollment = () => {
-  const verify = userData?.enrolledCourses?.some(c => {
-    const enrolledId = typeof c === 'string' ? c : c._id;
-    return enrolledId?.toString() === courseId?.toString();
-  });
-
-  console.log("Enrollment verified:", verify);
-  if (verify) {
-    setIsEnrolled(true);
-  }
-};
   useEffect(() => {
-    fetchCourseData()
-    checkEnrollment()
-  }, [courseId,courseData,lectureData])
+    const course = courseData.find(item => item._id === courseId)
+    if (course) dispatch(setSelectedCourseData(course))
+
+    const isEnrolled = userData?.enrolledCourses?.some(enrolledCourse => {
+      const enrolledId = typeof enrolledCourse === 'string' ? enrolledCourse : enrolledCourse._id
+      return enrolledId?.toString() === courseId?.toString()
+    }) ?? false
+    setIsEnrolled(isEnrolled)
+  }, [courseId, courseData, userData?.enrolledCourses, dispatch])
 
 
     // Fetch creator info once course data is available
@@ -126,7 +107,7 @@ console.log("Average Rating:", avgRating);
     setSelectedCreatorCourse(creatorCourses);
   
   }
-}, [creatorData, courseData]);
+}, [creatorData, courseData, courseId]);
 
  
 const handleEnroll = async (courseId, userId) => {

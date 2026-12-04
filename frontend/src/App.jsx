@@ -5,7 +5,7 @@ import Login from './pages/Login'
 import SignUp from './pages/SignUp'
 import { ToastContainer} from 'react-toastify';
 import ForgotPassword from './pages/ForgotPassword'
-import getCurrentUser from './customHooks/getCurrentUser'
+import useCurrentUser from './customHooks/getCurrentUser'
 import { useSelector } from 'react-redux'
 import Profile from './pages/Profile'
 import EditProfile from './pages/EditProfile'
@@ -17,25 +17,23 @@ import CreateCourse from './pages/admin/CreateCourse'
 import CreateLecture from './pages/admin/CreateLecture'
 import EditLecture from './pages/admin/EditLecture'
 
-import getCouseData from './customHooks/getCouseData'
+import useCourseData from './customHooks/getCouseData'
 import ViewCourse from './pages/ViewCourse'
 import ScrollToTop from './components/ScrollToTop'
-import getCreatorCourseData from './customHooks/getCreatorCourseData'
+import useCreatorCourseData from './customHooks/getCreatorCourseData'
 import EnrolledCourse from './pages/EnrolledCourse'
 import ViewLecture from './pages/ViewLecture'
 import SearchWithAi from './pages/SearchWithAi'
-import getAllReviews from './customHooks/getAllReviews'
-
-export const serverUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000"
+import useAllReviews from './customHooks/getAllReviews'
 
 function App() {
   
   let {userData, isAuthReady} = useSelector(state=>state.user)
 
-  getCurrentUser()
-  getCouseData()
-  getCreatorCourseData()
-  getAllReviews()
+  useCurrentUser()
+  useCourseData()
+  useCreatorCourseData()
+  useAllReviews()
 
   if (!isAuthReady) {
     return (

@@ -22,24 +22,12 @@ function AllCourses() {
      }
   }
 
-  const applyFilter = () =>{
-    let courseCopy = courseData.slice();
-
-    if(category.length > 0){
-      courseCopy = courseCopy.filter(item => category.includes(item.category))
-    }
-   
-    setFilterCourses(courseCopy)
-
-  }
-
-   useEffect(()=>{
-setFilterCourses(courseData)
-  },[courseData])
-
-  useEffect(()=>{
-    applyFilter()
-  },[category])
+  useEffect(() => {
+    const filteredCourses = category.length > 0
+      ? courseData.filter(item => category.includes(item.category))
+      : courseData
+    setFilterCourses(filteredCourses)
+  }, [category, courseData])
 
   return (
     <div className="flex min-h-screen bg-gray-50">
