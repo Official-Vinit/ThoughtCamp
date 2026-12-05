@@ -68,26 +68,20 @@ The easiest way to run the application locally is using Docker.
    ```
 
 2. **Environment Variables**
-   Create a `.env` file in the `backend/` directory:
-   ```env
-   PORT=8000
-   MONGODB_URI=your_mongodb_connection_string
-   FRONTEND_URL=http://localhost:5173
-   NODE_ENV=development
-   
-   # Cloudinary Keys
-   CLOUDINARY_CLOUD_NAME=your_cloud_name
-   CLOUDINARY_API_KEY=your_api_key
-   CLOUDINARY_API_SECRET=your_api_secret
-   
-   # JWT
-   JWT_SECRET=your_random_jwt_secret
-   ```
+   Copy `backend/.env.example` to `backend/.env` and set your MongoDB URL and JWT secret. For a local build, copy `frontend/.env.example` to `frontend/.env` and set the public Vite values. `VITE_BACKEND_URL` must be reachable by the browser; the local default is `http://localhost:8000`.
 
 3. **Start the containers**
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
+
+   To run the published Docker Hub images instead:
+   ```bash
+   docker compose pull
+   docker compose up -d --no-build
+   ```
+
+   Published images: [frontend](https://hub.docker.com/r/vinitgupta/thoughtcamp-frontend) · [backend](https://hub.docker.com/r/vinitgupta/thoughtcamp-backend)
 
 4. **Access the application**
    - Frontend: `http://localhost:5173`

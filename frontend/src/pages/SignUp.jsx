@@ -102,6 +102,7 @@ function SignUp() {
                 </div>
                 <div className='w-[80%] h-[40px] border-1 border-[black] rounded-[5px] flex items-center justify-center  ' onClick={googleSignUp} ><img src={google} alt="" className='w-[25px]' /><span className='text-[18px] text-gray-500'>oogle</span> </div>
                  <div className='text-[#6f6f6f]'>Already have an account? <span className='underline underline-offset-1 text-[black]' onClick={()=>navigate("/login")}>Login</span></div>
+                 <button type="button" className='text-sm text-gray-500 underline underline-offset-2 hover:text-black' onClick={()=>navigate("/")}>Back to Home</button>
 
             </div>
             <div className='w-[50%] h-[100%] rounded-r-2xl bg-[black] md:flex items-center justify-center flex-col hidden'><img src={logo} className='w-[280px] max-w-[80%] h-auto' alt="ThoughtCamp — Your e-learning platform" />
